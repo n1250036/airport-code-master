@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>空港コードマスター Pro - My Photo Edition</title>
+    <style>
+        body { background: #0f172a; color: #f1f5f9; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: #1e293b; padding: 25px; border-radius: 20px; width: 90%; max-width: 500px; text-align: center; }
+        .quiz-panel { background: rgba(15,23,42,0.5); padding: 20px; border-radius: 15px; margin-top: 15px; }
+        #target-name { font-size: 2.2em; font-weight: bold; margin: 10px 0; color: #38bdf8; }
+        input { background: #0f172a; border: 2px solid #334155; color: #f1f5f9; font-size: 2.5em; width: 150px; text-align: center; border-radius: 10px; outline: none; margin: 15px 0; }
+        
+        /* 自分の写真を表示するエリア */
+        #my-spot-info { display: none; margin-top: 15px; padding: 15px; background: #334155; border-radius: 12px; text-align: left; }
+        .spot-photo { width: 100%; border-radius: 8px; margin-top: 10px; display: block; }
+        .link-btn { display: block; background: #0ea5e9; color: white; padding: 10px; border-radius: 8px; text-decoration: none; text-align: center; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>空港コードマスター Pro</h1>
+    <div class="quiz-panel">
+        <div id="target-name">読み込み中...</div>
+        <input type="text" id="answer" maxlength="3" autofocus>
+        
+        <div id="my-spot-info">
+            <strong style="color:#fbbf24;">📍 おすすめ撮影スポット</strong>
+            <div id="spot-desc" style="font-size: 0.9em; margin-top:5px;"></div>
+            <!-- 自分の写真（URLを入れれば表示されます） -->
+            <img id="spot-img" src="" class="spot-photo" alt="撮影スポット写真" onerror="this.style.display='none'">
+            <a id="spot-map-link" target="_blank" class="link-btn">Googleマップで場所を見る</a>
+        </div>
+        
+        <button id="next-btn" onclick="nextQuestion()" style="display:none; margin-top:15px; width:100%; padding:10px; border-radius:10px; cursor:pointer;">次の空港へ ▶</button>
+    </div>
+</div>
+
+<script>
+    // ここに自分の撮影データを入れていく
+    const airportData = [
+        { 
+            name: "成田国際空港", 
+            code: "NRT", 
+            spot: "さくらの山公園。午後のA滑走路着陸が狙い目！", 
+            img: "https://example.com", // 自分の写真URL
+            map: "https://www.google.com" 
+        },
+        { 
+            name: "羽田空港", 
+            code: "HND", 
+            spot: "第2ターミナル展望デッキ。午前中の離陸が綺麗です。", 
+            img: "", 
+            map: "https://www.google.com" 
+        }
+    ];
+
+    let currentIdx = -1;
+
+    function nextQuestion() {
+        currentIdx = Math.floor(Math.random() * airportData.length);
+        document.getElementById('target-name').innerText = airportData[currentIdx].name;
+        document.getElementById('answer').value = "";
+        document.getElementById('answer').disabled = false;
+        document.getElementById('my-spot-info').style.display = "none";
+        document.getElementById('next-btn').style.display = "none";
+    }
+
+    document.getElementById('answer').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            const input = e.target.value.toUpperCase();
+            const data = airportData[currentIdx];
+            document.getElementById('answer').disabled = true;
+
+            // 自分のデータをセット
+            document.getElementById('spot-desc').innerText = data.spot;
+            document.getElementById('spot-img').src = data.img;
+            document.getElementById('spot-img').style.display = data.img ? "block" : "none";
+            document.getElementById('spot-map-link').href = data.map;
+
+            document.getElementById('my-spot-info').style.display = "block";
+            document.getElementById('next-btn').style.display = "block";
+        }
+    });
+
+    nextQuestion();
+</script>
+</body>
+</html>
+
